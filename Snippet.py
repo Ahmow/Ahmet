@@ -1,3 +1,12 @@
+
+
+
+
+###############################################################################################################################################
+###########################################   PYTHON ##########################################################################################
+
+
+
 # Pythonscript zu Jupytext 
 jupytext --to notebook <name_of_script_file>.py
 
@@ -77,3 +86,84 @@ class MNIST_Dataset(T.utils.data.Dataset):
 f'' 
 #=sagt Matplotlib: „Zeichne den Text im LaTeX-Mathematikstil“.
 '$..$'
+
+
+
+
+
+
+
+
+###############################################################################################################################################
+#############################################################  POSTGRESQL #####################################################################
+
+
+
+'ARRAY_AGG' 
+
+job_id	Employees ID
+AC_ACCOUNT	206
+AC_MGR	205
+AD_ASST	200
+AD_PRES	100
+AD_VP	101 ,102
+FI_ACCOUNT	110 ,113 ,111 ,109 ,112 #<----- ARRAY_AGG hilft dir dabei mehrere Attribute in eine Spalte zu aggregieren. 
+
+'update and set'
+
+#Updating the employees table
+UPDATE employees 
+#Setting the phone_number column to replace '124' with '999' where phone_number contains '124'
+SET phone_number = REPLACE(phone_number, '124', '999') 
+#Applying the update only to rows where phone_number contains '124'
+WHERE phone_number LIKE '%124%';
+
+
+'LPAD'
+#This SQL query retrieves job IDs along with formatted maximum and minimum salaries from the jobs table.
+
+SELECT job_id, # Selects the job_id column
+LPAD(trim(to_char(max_salary,'9999999')),7,'*') "Max Salary", #Formats the maximum salary column with padding and asterisks
+LPAD(trim(to_char(min_salary,'9999999')),7,'*') "Min Salary" #Formats the minimum salary column with padding and asterisks
+FROM jobs; #Specifies the table from which to retrieve data, in this case, the jobs table
+
+# Explanation:
+
+# This SQL query retrieves job IDs along with formatted maximum and minimum salaries from the jobs table.
+# The SELECT statement selects the job_id column along with formatted maximum and minimum salaries.
+# The LPAD() function left-pads the formatted salary values with asterisks to a total width of 7 characters.
+# The trim() function removes leading and trailing spaces from the formatted salary values.
+# The to_char() function converts the numeric salary values to character strings with the specified format '9999999'.
+# max_salary and min_salary are assumed to be numeric columns storing salary values.
+# The result set will contain the job ID, maximum salary, and minimum salary for each job from the jobs table, with the salaries formatted and padded with asterisks.
+
+
+'To_char' 
+#To Character
+to_char(hire_date,'yyyy mm dd')
+
+
+'UPPER'
+#Beispiel
+WHERE first_name = UPPER(first_name); # Es werden nur die first_name gesucht, die komplett großgeschrieben sind
+
+
+'RIGHT'
+# This SQL query retrieves the last 4 digits of the phone numbers of employees and labels the column as "Ph.No.".
+#Damit kann man zumBeispiel sagen, dass das Program rechts anfangen soll zu zählen und je nach angegebener Nummer die Zahl oder den string abschneidet
+#Beispiel in diesem Falle 4. Die Telefonnummer ist 123456789. Das Ergebnis ist = 6789
+SELECT 
+RIGHT(phone_number, 4) as "Ph.No." #Retrieves the last 4 digits of the phone numbers and labels the column as "Ph.No."
+FROM employees; ä Specifies the table from which to retrieve data, in this case, the employees table
+
+
+
+'length'
+min(length(street_address)) # die minimum Länge einer spalte. In diesem Fall street_adress. Kann man benutzen falls etwas nicht länger als die minimum länge sein soll
+
+
+
+
+
+
+

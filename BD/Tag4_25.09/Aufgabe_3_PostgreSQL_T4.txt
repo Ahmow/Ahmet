@@ -1,0 +1,345 @@
+-- PostgreSQL JOINS - Exercises, Practice, Solution		
+-- https://www.w3resource.com/postgresql-exercises/join/		
+		
+		
+/* 1. Write a query to find the addresses (location_id, street_address, city, state_province, country_name) of all the departments.		
+Hint : Use NATURAL JOIN.		
+		
+Sample table: locations		
+		
+location_id  street_address        postal_code  city        state_province  country_id		
+-----------  --------------------  -----------  ----------  --------------  ----------		
+1000         1297 Via Cola di Rie  989          Roma                        IT		
+1100         93091 Calle della Te  10934        Venice                      IT		
+1200         2017 Shinjuku-ku      1689         Tokyo       Tokyo Prefectu  JP		
+		
+Sample table: countries		
+		
+country_id  country_name  region_id		
+----------  ------------  ----------		
+AR          Argentina     2		
+AU          Australia     3		
+BE          Belgium       1		
+		
+Sample table: departments		
+		
++---------------+----------------------+------------+-------------+		
+| DEPARTMENT_ID | DEPARTMENT_NAME      | MANAGER_ID | LOCATION_ID |		
++---------------+----------------------+------------+-------------+		
+|            10 | Administration       |        200 |        1700 |		
+|            20 | Marketing            |        201 |        1800 |		
+|            30 | Purchasing           |        114 |        1700 |		
+ */		
+" select a. *,
+b.location_id,
+b.street_address,
+b.city,
+b.state,
+b.country_id
+from departments a
+left join 
+locations b on a.location_id = b.location_id
+"		
+		
+/* 2. Write a query to make a join with employees and departments table to find the name of the employee, including first_name and last name, department ID and name of departments.		
+		
+Sample table: employees		
+		
++-------------+-------------+-------------+----------+--------------------+------------+------------+----------+----------------+------------+---------------+		
+| EMPLOYEE_ID | FIRST_NAME  | LAST_NAME   | EMAIL    | PHONE_NUMBER       | HIRE_DATE  | JOB_ID     | SALARY   | COMMISSION_PCT | MANAGER_ID | DEPARTMENT_ID |		
++-------------+-------------+-------------+----------+--------------------+------------+------------+----------+----------------+------------+---------------+		
+|         100 | Steven      | King        | SKING    | 515.123.4567       | 1987-06-17 | AD_PRES    | 24000.00 |           0.00 |          0 |   		  90 |
+|         101 | Neena       | Kochhar     | NKOCHHAR | 515.123.4568       | 1987-06-18 | AD_VP      | 17000.00 |           0.00 |        100 |            90 |		
+|         102 | Lex         | De Haan     | LDEHAAN  | 515.123.4569       | 1987-06-19 | AD_VP      | 17000.00 |           0.00 |        100 |            90 |		
+		
+Sample table: departments		
+		
++---------------+----------------------+------------+-------------+		
+| DEPARTMENT_ID | DEPARTMENT_NAME      | MANAGER_ID | LOCATION_ID |		
++---------------+----------------------+------------+-------------+		
+|            10 | Administration       |        200 |        1700 |		
+|            20 | Marketing            |        201 |        1800 |		
+|            30 | Purchasing           |        114 |        1700 |		
+ */		
+ 		
+"select a.first_name,
+a.last_name,
+a.department_id,
+b.department_id,
+b.department_name
+from employees a
+inner join
+departments b on a.department_id = b.department_id"		
+		
+/* 3. Write a SQL query to make a join with three tables employees, departments and locations to find the name, including first_name and last_name, jobs, department name and ID, of the employees working in London.		
+Sample table: employees		
+Sample table: locations		
+Sample table: departments		
+ */		
+" select concat(a.first_name,' ',a.last_name) as Name,
+a.job_id,
+b.department_id,
+b.department_name,
+c.city
+from employees a
+left join
+departments b on a.department_id = b.department_id
+left join
+locations c on b.location_id = c.location_id 
+where c.city = 'London'
+"		
+		
+-- ***		
+/* 4. Write a query to make a join table employees with itself to find the employee id, last_name as Employee along with their manager_id and last name as Manager.		
+Sample table: employees		
+ */		
+" select a. employee_id,
+a. last_name as Employee,
+b. manager_id,
+b. last_name as Manager
+from employees a
+inner join 
+employees b on a.employee_id = b.manager_id 
+"		
+ 		
+"
+
+SELECT W1.employee_id as ""Emp_id"" , W1.last_name AS ""Employee"",
+W2.employee_id AS ""Manager ID"", W2.last_name AS ""Manager""
+FROM employees W1 JOIN employees W2
+ON W1.manager_id= W2.employee_id;"		
+-- ***		
+/* 5. Write a query to make a join with a table employees and itself to find the name, including first_name and last_name and hire date for those employees who were hired after the employee Jones.		
+Sample table: employees		
+ */		
+ 		
+		
+		
+/* 6. Write a query to make a join with two tables employees and departments to get the department name and number of employees working in each department.		
+Sample table: employees		
+Sample table: departments		
+ */		
+" select a.first_name,
+a.last_name,
+a.hire_date
+from employees a
+left join
+employees b on b.last_name = 'Jones'
+where b.hire_date < a.hire_date"		
+		
+		
+/* 7. Write a query to make a join to find the employee ID, job title and number of days an employee worked, for all the employees who worked in a department which ID is 90.		
+ */		
+" select a.employee_id,
+b.job_title,
+a.end_date - a.start_date as days
+from job_history a
+left join
+jobs b on a.job_id = b.job_id
+where a.department_id = 90"		
+		
+		
+/* 8. Write a query to make a join with two tables employees and departments to display the department ID, department name and the first name of the manager.		
+Sample table: employees		
+Sample table: departments		
+ */		
+ 		
+"select a.department_ID,
+a.department_name,
+b.first_name,
+a.manager_id,
+b.employee_id
+from departments a
+inner join 
+employees b on a.manager_id = b.employee_id"		
+		
+/* 9. Write a query to make a join with three tables departments, employees, and locations to display the department name, manager name, and city.		
+Sample table: employees		
+Sample table: departments		
+Sample table: locations		
+ */		
+" select a.department_name,
+concat( b.first_name, ' ', b.last_name) as manager_name,
+c.city
+from employees b
+inner join
+departments a on b.employee_id = a.manager_id
+inner join
+locations c on a.location_ID = c.location_id
+"		
+		
+		
+/* 10. Write a query to make a join with two tables employees and jobs to display the job title and average salary of employees.		
+Sample table: employees, jobs		
+ */		
+" select b.job_title,
+avg(a.salary)
+from jobs b
+inner join
+employees a on a.job_id = b.job_id
+group by b.job_title "		
+		
+/* 11. Write a query to make a join with two tables employees and jobs to display the job title, employee name, and the difference between salary and the minimum salary of the employees.		
+Sample table: employees, jobs		
+ */		
+ 		
+"select a.job_title,
+b.first_name,
+b.salary,
+a.min_salary,
+b.salary - a.min_salary as difference
+from employees b
+inner join 
+jobs a on b.job_id = a.job_id"		
+		
+/* 12. Write a query to make a join with two tables job_history and employees to display the status of employees who is currently drawing the salary above 10000.		
+Sample table: employees		
+Sample table: Job_history		
+ */		
+" select a.*
+from job_history a
+inner join
+employees b on a.employee_id = b.employee_id
+where b.salary > 10000
+
+"		
+		
+		
+-- ***		
+/* 13. Write a query to make a join with two tables employees and departments to display department name, first_name and last_name, hire date and		
+ salary for all the managers who achieved a working experience is more than 15 years.		
+Sample table: employees		
+Sample table: departments		
+ */		
+" select b.department_name,
+a.first_name,
+a.last_name,
+a.hire_date,
+a.salary,
+date_part('year', age(now(), a.hire_date)) as expe
+from employees a
+inner join
+departments b on a.employee_id = b.manager_id
+where date_part('year', age(now(), hire_date))>15
+"		
+ 		
+-- PostgreSQL Insert Records - Exercises, Practice, Solution		
+-- https://www.w3resource.com/postgresql-exercises/insert-record/		
+		
+		
+/* 1. Write a SQL statement to insert a record with your own value into the table countries against each column.		
+		
+Here in the following is the structure of the table countries.		
+		
+    Column    |         Type          | Modifiers		
+--------------+-----------------------+-----------		
+ country_id   | character varying(2)  |		
+ country_name | character varying(40) |		
+ region_id    | numeric(10,0)         |		
+ */		
+ 		
+insert into country_new values ('TR', 'Turkey',100)		
+/* 2. Write a SQL statement to insert one row into the table countries against the column country_id and country_name.		
+		
+Here in the following is the structure of the table countries.		
+		
+    Column    |         Type          | Modifiers		
+--------------+-----------------------+-----------		
+ country_id   | character varying(2)  |		
+ country_name | character varying(40) |		
+ region_id    | numeric(10,0)         |		
+ */		
+ 		
+insert into country_new (country_id,country_name ) values ('TR', 'Turkey')		
+		
+/* 3. Write a SQL statement to create duplicates of countries table named country_new with all structure and data.		
+		
+Here in the following is the structure of the table countries.		
+		
+    Column    |         Type          | Modifiers		
+--------------+-----------------------+-----------		
+ country_id   | character varying(2)  |		
+ country_name | character varying(40) |		
+ region_id    | numeric(10,0)         |		
+ */		
+" create table country_new_2 as
+select *
+from country_new
+"		
+		
+/* 4. Write a SQL statement to insert NULL values into region_id column for a row of countries table. */		
+insert into country_new (country_id,country_name,region_id  ) values ('A5', 'Japan', NULL)		
+/* 5. Write a SQL statement to insert 3 rows by a single insert statement. */		
+"insert into country_new (country_id,country_name,region_ID ) 
+values
+ ('AB', 'SCHLAND', '4'),
+ ('CB', 'UELKE', '4'),
+ ('DR', 'DEUTUERK', '4');"		
+		
+/* 6. Write a SQL statement insert rows from the country_new table to countries table. 		
+"insert into country_new_2  
+select *
+from country_new
+"		
+Here are the rows for country_new table. Assume that, the countries table is empty.		
+		
+ country_id | country_name | region_id		
+------------+--------------+-----------		
+ C1         | India        |      1002		
+ C2         | USA          |		
+ C3         | UK           |		
+ C4         | India        |      1001		
+ C5         | USA          |      1007		
+ C6         | UK           |      1003		
+(6 rows)		
+*/		
+		
+-- PostgreSQL Update Table - Exercises, Practice, Solution		
+-- https://www.w3resource.com/postgresql-exercises/		
+		
+		
+/* 1. Write a SQL statement to change the email column of the employees table with 'not available' for all employees.		
+Sample table : employees		
+ */		
+ 		
+		
+		
+/* 2. Write a SQL statement to change the email and commission_pct column of the employees table with 'not available' and 0.10 for all employees.		
+Sample table: employees		
+ */		
+ 		
+		
+		
+/* 3. Write a SQL statement to change the email and commission_pct column of the employees table with 'not available' and 0.10 for those employees whose department_id is 110.		
+Sample table: employees		
+ */		
+ 		
+		
+		
+/* 4. Write a SQL statement to change the email column of employees table with 'not available' for those employees whose department_id is 80 and gets a commission is less than.20%.		
+Sample table: employees		
+ */		
+ 		
+		
+		
+/* 5. Write a SQL statement to change the email column of the employees table with 'not available' for those employees who belongs to the 'Accounting' department.		
+Sample table: employees		
+Sample table: departments		
+ */		
+ 		
+		
+/* 6. Write a SQL statement to change the salary of an employee to 8000 whose ID is 105, if the existing salary is less than 5000.		
+Sample table: employees		
+ */		
+ 		
+		
+/* 7. Write a SQL statement to change the job ID of the employee which ID is 118 to SH_CLERK if the employee belongs to a department which ID is 30 and the existing job ID does not start with SH.		
+Sample table: employees		
+ */		
+ 		
+		
+		
+/* 8. Write a SQL statement to increase the salary of employees under the department 40, 90 and 110 according to the company rules that, the salary will be increased by 25% of the 		
+department 40, 15% for department 90 and 10% of the department 110 and the rest of the department will remain same. 		
+Sample table: employees		
+*/		

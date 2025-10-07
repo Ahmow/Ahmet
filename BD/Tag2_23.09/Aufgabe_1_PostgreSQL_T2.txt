@@ -1,0 +1,559 @@
+-- PostgreSQL Create Table - Exercises, Practice, Solution		
+--https://www.w3resource.com/postgresql-exercises/create-table/		
+		
+/* 1. Write a SQL statement to create a simple table countries including columns country_id,country_name and region_id.		
+ */		
+Select *		
+from countries		
+/* 2. Write a SQL statement to create a simple table countries including columns country_id,country_name and region_id which already exist.		
+ */		
+ 		
+		
+/* 3. Write a SQL statement to create the structure of a table dup_countries similar to countries.		
+ */		
+" create table dup_countries as
+select *
+from countries"		
+		
+/* 4. Write a SQL statement to create a duplicate copy of countries table including structure and data by name dup_countries.		
+ */		
+" create table dup_countries_stru as
+select *
+from countries
+order by country_name"		
+ 		
+-- PostgreSQL Alter Table - Exercises, Practice, Solution		
+-- https://www.w3resource.com/postgresql-exercises/alter-table/		
+		
+/* 1. Write a SQL statement to rename the table countries to country_new.		
+"alter table countries 
+rename to country_new
+"		
+Here is the list of tables.		
+		
+   tablename   | tableowner		
+---------------+------------		
+ orders        | postgres		
+ employees     | postgres		
+ job_history   | postgres		
+ jobs          | postgres		
+ locations     | postgres		
+ regions       | postgres		
+ countries     | postgres		
+(7 rows)		
+ */		
+ 		
+		
+/* 2. Write a SQL statement to add a column region_id to the table locations.		
+"alter table locations 
+add region_id numeric(4,0)  
+"		
+Here is the structure of the table locations.		
+		
+postgres=# \d locations		
+     Column     |         Type          | Modifiers		
+----------------+-----------------------+-----------		
+ location_id    | numeric(4,0)          |		
+ street_address | character varying(40) |		
+ postal_code    | character varying(12) |		
+ city           | character varying(30) |		
+ state_province | character varying(25) |		
+ country_id     | character varying(2)  |		
+ */		
+		
+		
+/* 4. Write a SQL statement to drop the column city from the table locations.		
+"alter table locations 
+drop column city"		
+Here is the structure of the table locations.		
+		
+postgres=# \d locations		
+     Column     |         Type          | Modifiers		
+----------------+-----------------------+-----------		
+ location_id    | numeric(4,0)          |		
+ street_address | character varying(40) |		
+ postal_code    | character varying(12) |		
+ city           | character varying(30) |		
+ state_province | character varying(25) |		
+ country_id     | character varying(2)  |		
+ region_id      | text                  |		
+ */		
+ 		
+		
+/* 5. Write a SQL statement to change the name of the column state_province to state, keeping the data type and size same.		
+"alter table locations 
+rename column state_province to state
+"		
+Here is the structure of the table locations.		
+		
+postgres=# \d locations		
+     Column     |         Type          | Modifiers		
+----------------+-----------------------+-----------		
+ location_id    | numeric(4,0)          |		
+ street_address | character varying(40) |		
+ postal_code    | character varying(12) |		
+ city           | character varying(30) |		
+ state_province | character varying(25) |		
+ country_id     | character varying(2)  |		
+ region_id      | text                  |		
+ */		
+ 		
+		
+-- PostgreSQL Basic Simple - Exercises, Practice, Solution		
+-- https://www.w3resource.com/postgresql-exercises/basic/		
+		
+"/* 1. Write a query to display the names (first_name, last_name) using an alias name “First Name"", ""Last Name""."		
+Sample table: employees		
+"select first_name as Firstname,
+  last_name as Lastname
+from employees"		
+------------+-------------+----------+--------------------+------------+------------+----------+----------------+------------+---------------+		
+| EMPLOYEE_ID | FIRST_NAME  | LAST_NAME   | EMAIL    | PHONE_NUMBER       | HIRE_DATE  | JOB_ID     | SALARY   | COMMISSION_PCT | MANAGER_ID | DEPARTMENT_ID |		
++-------------+-------------+-------------+----------+--------------------+------------+------------+----------+----------------+------------+---------------+		
+|         100 | Steven      | King        | SKING    | 515.123.4567       | 1987-06-17 | AD_PRES    | 24000.00 |           0.00 |          0 |   		  90 |
+|         101 | Neena       | Kochhar     | NKOCHHAR | 515.123.4568       | 1987-06-18 | AD_VP      | 17000.00 |           0.00 |        100 |            90 |		
+ */		
+ 		
+		
+/* 2. Write a query to get a unique department ID from employee table.		
+Sample table: employees		
+ */		
+" select distinct department_id
+from employees
+"		
+		
+/* 3. Write a query to get the details of all employees from the employee table in descending order by their first name.		
+Sample table: employees		
+ */		
+"select  *
+from employees
+order by first_name desc"		
+		
+/* 4. Write a query to get the names (first_name, last_name), salary and 15% of salary as PF for all the employees.		
+Sample table: employees		
+ */		
+" select  first_name,
+  last_name,
+  salary,
+  salary * 0.15 as PF
+from employees
+"		
+		
+/* 5. Write a query to get the employee ID, names (first_name, last_name) and salary in ascending order according to their salary.		
+Sample table: employees		
+Sample table: departments		
+ */		
+" select  employee_id,
+  first_name,
+  last_name,
+  salary
+from employees
+order by salary asc 
+"		
+		
+/* 6. Write a query to get the total salaries payable to employees.		
+Sample table: employees		
+ */		
+" select  count(*),
+  sum(salary)as sum_salary
+from employees
+
+"		
+		
+/* 7. Write a query to get the maximum and minimum salary paid to the employees.		
+Sample table: employees		
+ */		
+" select  
+  max(salary) as Max_salary,
+  min(salary) as min_salary
+from employees
+
+
+"		
+		
+/* 8. Write a query to get the average salary and number of employees are working.		
+Sample table: employees		
+ */		
+" select  Distinct(count(*)) as Anzahl_Employee,
+  avg(salary)
+from employees
+
+
+"		
+		
+/* 9. Write a query to get the number of employees working with the company.		
+Sample table: employees		
+ */		
+" select  Distinct(count(*)) as Anzahl_Employee
+from employees
+
+
+"		
+/* 10. Write a query to get the unique number of designations available in the employees table.		
+Sample table: employees		
+ */		
+" select  job_id,
+count(job_id) as Anzahl_JobID
+from employees
+group by job_id
+
+
+"		
+ 		
+/* 11. Write a query to get all the first name from the employees table in upper case.		
+Sample table: employees		
+ */		
+" select  Upper(first_name)
+from employees
+
+
+
+"		
+		
+/* 12. Write a query to get the first three characters of the first name for all the employees in the employees table.		
+Sample table: employees		
+ */		
+" select  substring(first_name,1,3)
+from employees
+
+"		
+		
+/* 13. Write a query to calculate the expression 171*214+625. 		
+*/		
+"select 171*214+625 as result
+
+"		
+		
+/* 14. Write a query to get the name, including first name and last name of all the employees from employees table.		
+Sample table: employees		
+ */		
+" select concat(first_name ,' ', last_name) as Full_name
+from employees"		
+		
+/* 15. Write a query to get the first names after removing all the leading and trailing blanks of all the employees from employees table.		
+Sample table: employees		
+ */		
+" select trim(first_name)
+from employees"		
+		
+/* 16. Write a query to get the first name, last name and the length of the name, including first_name and last_name of all the employees from employees table.		
+Sample table: employees		
+ */		
+" select trim(concat(first_name,' ',last_name)) as full_name,
+  length(trim(concat(first_name,' ',last_name))) as laenge
+from employees"		
+/* 17. Write a query to check whether the first_name column of the employees table containing any number.		
+Sample table: employees		
+ */		
+" select first_name,
+ case 
+ when first_name like '%0-9%' then 'Yes'
+ else 'no'
+ end numbers
+from employees"		
+		
+/* 18. Write a query to select first ten records from a table.		
+Sample table: employees		
+ */		
+" select *
+from employees
+limit 10"		
+		
+/* 19. Write a query to get a monthly salary (rounded up to 2 decimal places) of each employee.		
+Note : Assume the salary field provides the 'annual salary' information.		
+Sample table: employees		
+ */		
+" select employee_id,
+  Round(salary/12,2) as Monthly_salary
+from employees
+"		
+		
+-- PostgreSQL Aggregate Functions and Group By- Exercises, Practice, Solution		
+-- https://www.w3resource.com/postgresql-exercises/aggregate-function-and-groupby/		
+		
+/* 1. Write a query to find the number of jobs available in the employees table.		
+Sample table: employees		
+"select count(job_id) as numberofjobs
+from employees
+
+"		
++-------------+-------------+-------------+----------+--------------------+------------+------------+----------+----------------+------------+---------------+		
+| EMPLOYEE_ID | FIRST_NAME  | LAST_NAME   | EMAIL    | PHONE_NUMBER       | HIRE_DATE  | JOB_ID     | SALARY   | COMMISSION_PCT | MANAGER_ID | DEPARTMENT_ID |		
++-------------+-------------+-------------+----------+--------------------+------------+------------+----------+----------------+------------+---------------+		
+|         100 | Steven      | King        | SKING    | 515.123.4567       | 1987-06-17 | AD_PRES    | 24000.00 |           0.00 |          0 |   		  90 |
+|         101 | Neena       | Kochhar     | NKOCHHAR | 515.123.4568       | 1987-06-18 | AD_VP      | 17000.00 |           0.00 |        100 |            90 |		
+|         102 | Lex         | De Haan     | LDEHAAN  | 515.123.4569       | 1987-06-19 | AD_VP      | 17000.00 |           0.00 |        100 |            90 |		
+ */		
+ 		
+		
+/* 2.Write a query to get the total salaries payable to employees.		
+Sample table: employees		
+ */		
+" select sum(salary) as totalsalary
+from employees
+
+"		
+		
+/* 3. Write a query to get the minimum salary from employees table.		
+Sample table: employees		
+ */		
+" select min(salary) as tminsalary
+from employees
+
+"		
+		
+/* 4. Write a query to get the maximum salary of an employee working as a Programmer.		
+Sample table: employees		
+ */		
+" select max(salary) as maxsalary
+from employees
+where trim(job_id) = 'IT_PROG'
+
+"		
+		
+/* 5. Write a query to get the average salary and number of employees working in the department which ID is 90.		
+Sample table: employees		
+ */		
+" select count(*),
+avg(salary) as avgsalary
+from employees
+where department_id = 90
+
+"		
+		
+/* 6. Write a query to get the highest, lowest, total, and average salary of all employees.		
+Sample table: employees		
+ */		
+" select max(salary) as high_salary,
+  min(salary) as low_salary,
+avg(salary) as avgsalary,
+sum(salary) as totalsalary
+
+from employees
+
+
+"		
+		
+/* 7. Write a query to get the number of employees working in each post.		
+Sample table: employees		
+ */		
+" select count(*) as Anzahl,
+job_id
+from employees
+group by job_id
+
+
+"		
+		
+/* 8. Write a query to get the difference between the highest and lowest salaries.		
+Sample table: employees		
+ */		
+" select max(salary) - min(salary) as difference
+from employees
+
+
+
+"		
+		
+/* 9. Write a query to find the manager ID and the salary of the lowest-paid employee under that manager.		
+Sample table: employees		
+ */		
+" select manager_id,
+min(salary) as lowestsalary
+from employees
+group by manager_id
+
+
+
+"		
+		
+/* 10. Write a query to get the department ID and the total salary payable in each department.		
+Sample table: employees		
+ */		
+"select department_id,
+sum(salary) as sumsalary
+from employees
+group by department_id
+
+
+
+"		
+		
+/* 11. Write a query to get the average salary for each post excluding programmer.		
+Sample table: employees		
+ */		
+" select job_id,
+round(avg(salary),2) as avgsalary
+from employees
+group by job_id
+having job_id not like '&PROG%'
+
+
+"		
+		
+/* 12. Write a query to get the total salary, maximum, minimum and average salary of all posts for those departments which ID 90.		
+Sample table: employees		
+ */		
+"select sum(salary) as sumsalary,
+avg(salary) as avgsalary,
+max(salary) as maxsalary,
+min(salary) as minsalary,
+department_id
+from employees
+group by department_id
+having department_id =90
+
+
+
+"		
+		
+/* 13. Write a query to get the job ID and maximum salary of each post for maximum salary is at or above $4000.		
+Sample table: employees		
+ */		
+"select job_id,
+max(salary) as maxsalary
+from employees
+group by job_id
+having max(salary) >= 4000
+
+
+"		
+		
+/* 14. Write a query to get the average salary for all departments working more than 10 employees.		
+Sample table: employees		
+ */		
+" select department_id,
+count(department_id) as anzahl_depart,
+avg(salary) as avgsalary
+from employees
+group by department_id
+having count(department_id) > 10
+"		
+		
+-- PostgreSQL Restricting and Sorting Data - Exercises, Practice, Solution		
+-- https://www.w3resource.com/postgresql-exercises/restricting-and-sorting-data/		
+		
+/* 1. Write a query to display the name, including first_name and last_name and salary for all employees whose salary is out of the range between $10,000 and $15,000.		
+Sample table: employees		
+"select first_name,
+last_name, 
+salary
+from employees
+where salary not between 10000 and 15000
+
+
+"		
++-------------+-------------+-------------+----------+--------------------+------------+------------+----------+----------------+------------+---------------+		
+| EMPLOYEE_ID | FIRST_NAME  | LAST_NAME   | EMAIL    | PHONE_NUMBER       | HIRE_DATE  | JOB_ID     | SALARY   | COMMISSION_PCT | MANAGER_ID | DEPARTMENT_ID |		
++-------------+-------------+-------------+----------+--------------------+------------+------------+----------+----------------+------------+---------------+		
+|         100 | Steven      | King        | SKING    | 515.123.4567       | 1987-06-17 | AD_PRES    | 24000.00 |           0.00 |          0 |   		  90 |
+|         101 | Neena       | Kochhar     | NKOCHHAR | 515.123.4568       | 1987-06-18 | AD_VP      | 17000.00 |           0.00 |        100 |            90 |		
+|         102 | Lex         | De Haan     | LDEHAAN  | 515.123.4569       | 1987-06-19 | AD_VP      | 17000.00 |           0.00 |        100 |            90 |		
+ */		
+ 		
+		
+/* 2. Write a query to display the name, including first_name and last_name, and department ID who works in the department 30 or 100 and 		
+arrange the result in ascending order according to the department ID.		
+Sample table: employees		
+ */		
+" select concat(first_name,' ',last_name) as name,
+department_id
+from employees
+where department_id between 30 and 100
+
+"		
+		
+/* 3. Write a query to display the name, including first_name and last_name, and salary who works in the department either 30 or 		
+100 and salary is out of the range between $10,000 and $15,000.		
+Sample table: employees		
+ */		
+"select concat(first_name,' ',last_name) as name,
+salary,
+department_id
+from employees
+where department_id in (30 ,100)
+and
+salary not between 10000 and 15000
+
+
+"		
+		
+/* 4. Write a query to display the name, including first_name and last_name and hire date for all employees who were hired in 1987.		
+Sample table: employees		
+ */		
+"select concat(first_name,' ',last_name) as name,
+Extract(year from hire_date) as hire_year
+from employees
+where Extract(year from hire_date) = 1987
+
+
+"		
+		
+/* 5. Write a query to get the first name of the employee who holds the letter 'c' and 'e' in the first name.		
+Sample table: employees		
+Sample table: departments		
+ */		
+"select first_name
+from employees
+where first_name Ilike '%c%' or first_name like '%e%'
+
+"		
+		
+/* 6. Write a query to display the last name, job, and salary for all those employees who hasn't worked as a Programmer or a 		
+Shipping Clerk, and not drawing the salary $4,500, $10,000, or $15,000.		
+Sample table: employees		
+ */		
+"select concat(first_name, ' ', last_name) as name , 
+job_id,
+salary
+from employees
+where job_id not in ('IT_PROG', 'SH_CLERK') and salary not in (4000, 10000, 15000)
+
+"		
+		
+/* 7. Write a query to display the last names of employees whose name contain exactly six characters.		
+Sample table: employees		
+ */		
+" select last_name 
+from employees
+where length(trim(last_name)) = 6
+"		
+		
+/* 8. Write a query to display the last name of employees having 'e' as the third character.		
+Sample table: employees		
+ */		
+" select last_name 
+from employees
+where last_name Ilike('__e%')
+
+
+"		
+		
+/* 9. Write a query to display the jobs/designations available in the employees table.		
+Sample table: employees		
+ */		
+" select distinct(job_id) 
+from employees
+
+
+
+"		
+		
+/* 10. Write a query to display the name, including first_name, last_name, salary and 15% of salary as PF of all employees.		
+Sample table: employees		
+ */		
+"select concat(first_name, ' ', last_name) as name,
+salary as salary,
+round(salary * 0.15,2) as PF
+from employees
+
+"		
+		
+/* 11. Write a query to select all information of employees whose last name is either 'JONES' or 'BLAKE' or 'SCOTT' or 'KING' or 'FORD'.		
+Sample table: employees		
+ */		
+"select *
+from employees
+where last_name in ('Jones','Blake','Scott','King','Ford')
+
+"		

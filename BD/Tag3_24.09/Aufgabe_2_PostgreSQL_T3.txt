@@ -1,0 +1,309 @@
+-- PostgreSQL Subquery - Exercises, Practice, Solution		
+--https://www.w3resource.com/postgresql-exercises/subquery/		
+		
+/* 1. Write a query to find the first_name, last_name and salaries of the employees who have a higher salary than the employee whose last_name is Bull.		
+Sample table: employees		
+"select first_name, 
+last_name,
+salary
+from employees
+where salary > (select salary from employees where trim(last_name) = 'Bull')
+
+
+
+"		
++-------------+-------------+-------------+----------+--------------------+------------+------------+----------+----------------+------------+---------------+		
+| EMPLOYEE_ID | FIRST_NAME  | LAST_NAME   | EMAIL    | PHONE_NUMBER       | HIRE_DATE  | JOB_ID     | SALARY   | COMMISSION_PCT | MANAGER_ID | DEPARTMENT_ID |		
++-------------+-------------+-------------+----------+--------------------+------------+------------+----------+----------------+------------+---------------+		
+|         100 | Steven      | King        | SKING    | 515.123.4567       | 1987-06-17 | AD_PRES    | 24000.00 |           0.00 |          0 |   		  90 |
+|         101 | Neena       | Kochhar     | NKOCHHAR | 515.123.4568       | 1987-06-18 | AD_VP      | 17000.00 |           0.00 |        100 |            90 |		
+ */		
+ 		
+		
+/* 2. Write a SQL subquery to find the first_name and last_name of all employees who works in the IT department. 		
+Sample table: employees		
+*/		
+"select first_name, 
+last_name
+from employees 
+where department_id = (select department_id from departments  where department_id = 60)
+
+
+"		
+		
+/* 3. Write a SQL subquery to find the first_name and last_name of the employees under a manager who works for a department based in the United States.		
+Hint : Write single-row and multiple-row subqueries		
+Sample table: employees		
+"select first_name, 
+last_name
+from employees 
+where manager_id in
+  ( select employee_id 
+   from employees
+   where department_id in
+    ( select department_id 
+     from departments
+     where location_id in
+      (select location_id
+      from locations
+      where country_id = 'US')))
+
+"		
++-------------+-------------+-------------+----------+--------------------+------------+------------+----------+----------------+------------+---------------+		
+| EMPLOYEE_ID | FIRST_NAME  | LAST_NAME   | EMAIL    | PHONE_NUMBER       | HIRE_DATE  | JOB_ID     | SALARY   | COMMISSION_PCT | MANAGER_ID | DEPARTMENT_ID |		
++-------------+-------------+-------------+----------+--------------------+------------+------------+----------+----------------+------------+---------------+		
+|         100 | Steven      | King        | SKING    | 515.123.4567       | 1987-06-17 | AD_PRES    | 24000.00 |           0.00 |          0 |   		  90 |
+|         101 | Neena       | Kochhar     | NKOCHHAR | 515.123.4568       | 1987-06-18 | AD_VP      | 17000.00 |           0.00 |        100 |            90 |		
+		
+Sample table: departments		
++---------------+----------------------+------------+-------------+		
+| DEPARTMENT_ID | DEPARTMENT_NAME      | MANAGER_ID | LOCATION_ID |		
++---------------+----------------------+------------+-------------+		
+|            10 | Administration       |        200 |        1700 |		
+|            20 | Marketing            |        201 |        1800 |		
+|            30 | Purchasing           |        114 |        1700 |		
+		
+Sample table: locations		
+location_id  street_address        postal_code  city        state_province  country_id		
+-----------  --------------------  -----------  ----------  --------------  ----------		
+1000         1297 Via Cola di Rie  989          Roma                        IT		
+1100         93091 Calle della Te  10934        Venice                      IT		
+1200         2017 Shinjuku-ku      1689         Tokyo       Tokyo Prefectu  JP		
+1300         9450 Kamiya-cho       6823         Hiroshima                   JP		
+1400         2014 Jabberwocky Rd   26192        Southlake   Texas           US		
+ */		
+ 		
+		
+/* 4. Write a SQL subquery to find the first_name and last_name of the employees who are working as a manager.		
+Sample table: employees		
+ */		
+" select first_name, 
+last_name
+from employees 
+where employee_id in
+  ( select manager_id
+   from employees
+   )
+
+"		
+		
+/* 5. Write a SQL subquery to find the first_name, last_name and salary, which is greater than the average salary of the employees.		
+Sample table: employees		
+ */		
+" select first_name, 
+last_name,
+salary
+from employees 
+where employees.salary = 
+  ( select min_salary
+   from jobs
+   where employees.job_id = jobs.job_id
+   )
+
+"		
+		
+/* 6. Write a SQL subquery to find the first_name, last_name and salary, which is equal to the minimum salary for this post, he/she is working on.		
+Sample table: employees		
+Sample table: jobs		
++------------+---------------------------------+------------+------------+		
+| JOB_ID     | JOB_TITLE                       | MIN_SALARY | MAX_SALARY |		
++------------+---------------------------------+------------+------------+		
+| AD_PRES    | President                       |      20000 |      40000 |		
+| AD_VP      | Administration Vice President   |      15000 |      30000 |		
+| AD_ASST    | Administration Assistant        |       3000 |       6000 |		
+ */		
+ 		
+		
+/* 7. Write a SQL Subquery to find the first_name, last_name and salary of the employees who earn more than the average salary and works in any of the IT departments.		
+Sample table: employees		
+Sample table: departments		
+ */		
+ 		
+		
+/* 8. Write a SQL subquery to find the first_name, last_name and salary of the employees who draw more salary than the employee, which the last name is Bell.		
+Sample table: employees		
+Sample table: departments		
+ */		
+		
+		
+/* 9. Write a SQL subquery to find all the information of the employees who draws the same salary as the minimum salary for all departments.		
+Sample table: employees		
+ */		
+		
+/* 10. Write a SQL subquery to find all the information of the employees whose salary greater than the average salary of all departments.		
+Sample table: employees		
+ */		
+ 		
+		
+/* 11. Write a subquery to find the first_name, last_name, job_id and salary of the employees who draws a salary that is higher than the 		
+salary of all the Shipping Clerk (JOB_ID = 'SH_CLERK'). Sort the results on salary from the lowest to highest.		
+Sample table: employees		
+ */		
+		
+		
+/* 12. Write a query to find the names (first_name, last_name) of the employees who are not supervisors.		
+Sample table: employees		
+ */		
+ 		
+		
+/* 13. Write a SQL subquery to find the employee ID, first name, last name and department names of all employees.		
+Sample table: employees		
+Sample table: departments		
+ */		
+ 		
+		
+/* 14. Write a SQL subquery to find the employee ID, first name, last name and salary of all employees whose salary is above the average salary for their departments.		
+Sample table: employees		
+Sample table: departments		
+ */		
+ 		
+		
+/* 15. Write a subquery to find the 5th maximum salary of all salaries.		
+Sample table: employees		
+ */		
+ 		
+		
+/* 16. Write a subquery to find the 4th minimum salary of all the salaries.		
+Sample table: employees		
+ */		
+		
+-- This SQL query retrieves distinct salary values where each salary is in the bottom 4 distinct salary values in the employees table.		
+		
+		
+		
+/* 17. Write a subquery to select last 10 records from a table.		
+Sample table: employees		
+Sample table: departments		
+ */		
+ 		
+		
+		
+/* 18. Write a query to list department number, the name for all the departments in which there are no employees in the department.		
+Sample table: employees		
+Sample table: departments		
+ */		
+		
+		
+/* 19. Write a query to get three maximum salaries.		
+Sample table: employees		
+ */		
+ 		
+		
+/* 20. Write a query to get three minimum salaries.		
+Sample table: employees		
+ */		
+		
+/* 21. Write a query to get nth max salaries of employees.		
+Sample table: employees		
+ */		
+		
+-- PostgreSQL String() Function - Exercises, Practice, Solution		
+-- https://www.w3resource.com/postgresql-exercises/string/		
+		
+		
+/* 1. Write a query to get the job_id and the ID(s) for those employees who is working in that post.		
+		
+Partial output of the query:		
+job_id 	Employees ID	
+AC_ACCOUNT 	206	
+AC_MGR 	205	
+AD_ASST 	200	
+AD_PRES 	100	
+AD_VP 	101 ,102	
+FI_ACCOUNT 	110 ,113 ,111 ,109 ,112	
+		
+Sample table: employees		
++-------------+-------------+-------------+----------+--------------------+------------+------------+----------+----------------+------------+---------------+		
+| EMPLOYEE_ID | FIRST_NAME  | LAST_NAME   | EMAIL    | PHONE_NUMBER       | HIRE_DATE  | JOB_ID     | SALARY   | COMMISSION_PCT | MANAGER_ID | DEPARTMENT_ID |		
++-------------+-------------+-------------+----------+--------------------+------------+------------+----------+----------------+------------+---------------+		
+|         100 | Steven      | King        | SKING    | 515.123.4567       | 1987-06-17 | AD_PRES    | 24000.00 |           0.00 |          0 |   		  90 |
+|         101 | Neena       | Kochhar     | NKOCHHAR | 515.123.4568       | 1987-06-18 | AD_VP      | 17000.00 |           0.00 |        100 |            90 |		
+ */		
+ 		
+		
+/* 2. Write a query to update the phone_number column with '999' where the substring '124' found in that column.		
+Sample table: employees		
+ */		
+ 		
+		
+/* 3. Write a query to find the details of those employees who contain eight or more characters in their first name.		
+Sample table: employees		
+ */		
+ 		
+		
+/* 4. Write a query to fill the maximum and minimum salary with leading asterisks when these two columns does not contain a seven digit number.		
+Sample table: jobs		
+ 		
+ 		
+/* 5. Write a query to join the text '@example.com' with the email column.		
+		
+Sample Output :		
+		
+  EMAIL		
+  --------------------		
+  SKING@example.com		
+  NKOCHHAR@example.com		
+  LDEHAAN@example.com		
+  AHUNOLD@example.com		
+  BERNST@example.com		
+  DAUSTIN@example.com		
+  VPATABAL@example.com		
+  DLORENTZ@example.com		
+  NGREENBE@example.com		
+  - - - -  - - - - - - -		
+  - - - -  - - - - - - -		
+		
+Sample table: employees		
+ */		
+ 		
+		
+/* 6. Write a query to get the employee id, first name and hire month of an employee.		
+Sample table: employees		
+ */		
+ 		
+		
+/* 7. Write a query to get the employee id, email id to discard the last three characters.		
+Sample table: employees		
+ */		
+		
+		
+/* 8. Write a query to find all the employees which first name contains all the uppercase letter.		
+Sample table: employees		
+ */		
+ 		
+		
+/* 9. Write a query to extract the last four character of phone numbers.		
+Sample table: employees		
+ */		
+ 		
+		
+/* 10. Write a query to get the information about those locationsw here the length of street_addres is on or below the minimum character length of street_address.		
+Sample table: locations		
+ */		
+ 		
+		
+/* 11. Write a query to display the first word in the job title if the job title contains more than one words.		
+Sample table: jobs		
+ */		
+ 		
+		
+/* 12. Write a query to display the first name, last name for the employees, which contain a letter 'C' to their last name at 3rd or greater position.		
+Sample table: employees 		
+*/		
+		
+		
+/* 13. Write a query that displays the first name and the length of the first name for all employees whose name starts with the letters 'A', 'J' or 'M'. 		
+Give each column an appropriate label. Sort the results by the employees' first names.		
+Sample table: employees		
+ */		
+ 		
+		
+/* 14. Write a query to display the first name and salary for all employees. Form the salary to be 10 characters long, left-padded with the $ symbol. Label the column as SALARY.		
+Sample table: employees		
+ */		
+ 		
+		
+/* Converts the salary (a numeric value) into a string with a maximum of 10 digits.		
+The format '9999999999' ensures that the number is right-aligned with spaces on the left if it has fewer than 10 digits.		
+Example: If salary = 5000, then TO_CHAR(salary, '9999999999') would return ' 5000' (with 6 leading spaces).		
+ */		
